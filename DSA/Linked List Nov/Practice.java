@@ -75,6 +75,70 @@ public class Practice {
 
             size++;
         }
+
+
+        // delete At any index
+        void deleteAtIndex(int idx) {
+            Node temp = head;
+
+            if(temp == null) return;
+            if(idx == 0) {
+                head = head.next;
+                size --;
+            }
+
+            if(idx > size) {
+                System.out.println("Invalid index");
+                return;
+            }
+
+            for(int i = 0; i<idx-1; i++) {
+                temp = temp.next;
+            }
+
+            temp.next = temp.next.next;
+            size--;
+
+            
+        }
+
+
+        // delete at first
+        void deleteAtHead() {
+           
+            if(head == null) return;
+            
+             head = head.next;
+             if(head == null) {
+                tail = null;
+                
+                return ;
+             }
+             size--;
+
+
+        }
+
+
+        // Delete at end
+        void deleteAtEnd() {
+            Node temp = head;
+
+            if(temp == null) {
+                tail = null;
+                return;
+            }
+
+            while (temp.next.next != null) {
+                temp = temp.next;
+                
+            }
+            temp.next = null;
+            size--;
+
+
+
+        }
         
     }
 
@@ -100,6 +164,15 @@ public class Practice {
         list.display();
 
         list.insertAtIndex(3, 13);
+        list.display();
+
+        list.deleteAtIndex(2);
+        list.display();
+
+        list.deleteAtEnd();
+        list.display();
+
+        list.deleteAtHead();
         list.display();
 
         // length of LinkedList

@@ -14,6 +14,7 @@ public class Practice {
     public  static class LinkedList {
         Node head = null;
         Node tail = null;
+        int size = 0;
 
 
         // Display LinkedList
@@ -37,9 +38,43 @@ public class Practice {
                 tail.next = temp;
                 tail = temp;
             }
+            size++;
         }
 
-        
+        void insertAtHead(int val) {
+            Node temp = new Node(val);
+            if(head == null) {
+                head = tail = temp;
+            } else {
+                temp.next = head;
+                head = temp;
+            }
+            size++;
+        }
+
+        // insert at given index
+        void insertAtIndex(int idx, int val) {
+            Node newData = new Node(val);
+            Node temp = head;
+
+            if(idx == 0) {
+                insertAtHead(val);
+                return;
+            }
+
+            if(idx >= size) {
+                insertAtEnd(val);
+                return;
+            }
+
+            for(int i = 0; i<idx - 1; i++) {
+                temp = temp.next;
+            }
+            newData.next = temp.next;
+            temp.next = newData;
+
+            size++;
+        }
         
     }
 
@@ -55,5 +90,19 @@ public class Practice {
         list.display();
         list.insertAtEnd(4);
         list.display();
+
+        list.insertAtHead(3);
+        list.display();
+        list.insertAtHead(7);
+        list.display();
+
+        list.insertAtEnd(67);
+        list.display();
+
+        list.insertAtIndex(3, 13);
+        list.display();
+
+        // length of LinkedList
+        System.out.println("Length of Linked List: " + list.size);
     }
 }
